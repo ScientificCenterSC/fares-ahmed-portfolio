@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فارس أحمد خلف الله — السيرة الذاتية (العربية)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      font-size: 8.3pt;
+      line-height: 1.48;
+      direction: rtl;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', 'Cairo', sans-serif;
+      display: inline-block;
+    }
+
+    .cv-page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    /* TOP FULL-WIDTH HEADER — CV FLOW BASIC (RTL) */
+    .cv-header {
+      width: 100%;
+      padding: 7.5mm 11mm 5.8mm 11mm;
+      background: #ffffff;
+      border-top: 2.2mm solid #0f172a;
+      border-bottom: 0.35mm solid #cbd5e1;
+      text-align: right;
+    }
+
+    .candidate-name {
+      font-size: 21pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .candidate-role {
+      margin-top: 1.2mm;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .contact-bar {
+      margin-top: 2.2mm;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.2mm 3.8mm;
+      font-size: 7.9pt;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2mm;
+    }
+
+    .contact-item a {
+      color: #1e293b;
+      text-decoration: none;
+      border-bottom: 0.2mm solid #94a3b8;
+    }
+
+    .sep {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    /* TWO-COLUMN BODY (RTL: First column sits on Right, Second column on Left) */
+    .cv-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 75mm 135mm;
+      min-height: 0;
+    }
+
+    .col-side {
+      background: #f8fafc;
+      border-left: 0.35mm solid #e2e8f0;
+      padding: 5mm 10mm 5.5mm 6.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3.8mm;
+    }
+
+    .col-main {
+      background: #ffffff;
+      padding: 5mm 7.5mm 5.5mm 10mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3.8mm;
+    }
+
+    /* SECTION HEADINGS */
+    .cv-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-title {
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: #0f172a;
+      padding-bottom: 1mm;
+      margin-bottom: 1.8mm;
+      border-bottom: 0.4mm solid #0f172a;
+    }
+
+    .summary-text {
+      font-size: 8pt;
+      color: #334155;
+      line-height: 1.52;
+      text-align: right;
+    }
+
+    /* TECHNICAL SKILLS */
+    .skill-group {
+      margin-bottom: 1.9mm;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group-title {
+      font-size: 8.1pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.3mm;
+    }
+
+    .skill-group-list {
+      font-size: 7.65pt;
+      color: #334155;
+      line-height: 1.44;
+    }
+
+    /* SOFTWARE & TOOLS */
+    .tools-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2mm;
+    }
+
+    .tools-list li {
+      font-size: 7.7pt;
+      color: #334155;
+      line-height: 1.42;
+    }
+
+    .tools-list strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* SOFT SKILLS */
+    .soft-skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9mm 2.2mm;
+      list-style: none;
+    }
+
+    .soft-skills-grid li {
+      font-size: 7.6pt;
+      color: #334155;
+      line-height: 1.38;
+      position: relative;
+      padding-right: 2.6mm;
+    }
+
+    .soft-skills-grid li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* LANGUAGES */
+    .lang-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8mm;
+      font-size: 7.85pt;
+      color: #334155;
+    }
+
+    .lang-list strong {
+      color: #0f172a;
+    }
+
+    /* MAIN COLUMN ENTRIES */
+    .entry {
+      margin-bottom: 2.3mm;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 3mm;
+    }
+
+    .entry-org {
+      font-size: 8.9pt;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .entry-date {
+      font-size: 7.55pt;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .entry-subtitle {
+      font-size: 7.85pt;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 0.1mm;
+      margin-bottom: 0.7mm;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65mm;
+    }
+
+    .bullet-list li {
+      font-size: 7.75pt;
+      color: #334155;
+      line-height: 1.44;
+      position: relative;
+      padding-right: 2.8mm;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .compact-item {
+      font-size: 7.75pt;
+      color: #334155;
+      line-height: 1.44;
+      margin-bottom: 1.1mm;
+    }
+
+    .compact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-item strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 6.85pt;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      border: 0.2mm solid #cbd5e1;
+      border-radius: 0.8mm;
+      padding: 0.1mm 1.3mm;
+      margin-right: 1mm;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-page">
+    <!-- FULL-WIDTH TOP HEADER -->
+    <header class="cv-header">
+      <h1 class="candidate-name">فارس أحمد خلف الله</h1>
+      <p class="candidate-role">مونتير فيديو &nbsp;|&nbsp; مصمم موشن جرافيك &nbsp;|&nbsp; مصمم جرافيك</p>
+      <div class="contact-bar">
+        <span class="contact-item">بني سويف، مصر</span>
+        <span class="sep">•</span>
+        <span class="contact-item"><span class="ltr">+20 101 280 4326</span></span>
+        <span class="sep">•</span>
+        <span class="contact-item"><a class="ltr" href="mailto:fares.ahmed.khalf@gmail.com">fares.ahmed.khalf@gmail.com</a></span>
+        <span class="sep">•</span>
+        <span class="contact-item">معرض الأعمال: <a class="ltr" href="https://scientificcentersc.github.io/fares-ahmed-portfolio/">scientificcentersc.github.io/fares-ahmed-portfolio</a></span>
+        <span class="sep">•</span>
+        <span class="contact-item"><a class="ltr" href="https://www.linkedin.com/in/fares-ahmed-khalf-2a165a355">linkedin.com/in/fares-ahmed-khalf</a></span>
+      </div>
+    </header>
+
+    <!-- TWO-COLUMN MAIN CONTENT (RTL) -->
+    <main class="cv-body">
+      <!-- SIDE COLUMN (Summary, Technical Skills, Software, Soft Skills, Languages) -->
+      <aside class="col-side">
+        <!-- 1. PROFESSIONAL SUMMARY -->
+        <section class="cv-section">
+          <h2 class="section-title">الملخص المهني</h2>
+          <p class="summary-text">
+            مونتير فيديو ومصمم موشن جرافيك وجرافيك مبدع، يمتلك خبرة عملية في إنتاج المحتوى البصري الاحترافي للمؤسسات وفرق العمل الإبداعية وأكثر من 20 عميلاً في العمل الحر. يتميز بالقدرة على تحويل الأفكار والملخصات التسويقية إلى قصص بصرية جذابة عبر الإعلانات التجارية، الفيديوهات الترويجية، ومحتوى منصات التواصل الاجتماعي، مع شغف مستمر بالتطور الإبداعي وحل المشكلات البصرية.
+          </p>
+        </section>
+
+        <!-- 2. TECHNICAL SKILLS -->
+        <section class="cv-section">
+          <h2 class="section-title">المهارات التقنية</h2>
+          <div class="skill-group">
+            <h3 class="skill-group-title">مونتاج الفيديو (Video Editing)</h3>
+            <p class="skill-group-list">قص وتقطيع المشاهد، التحرير الزمني، الانتقالات الاحترافية، تصحيح وتدريج الألوان، مزامنة الصوت والمؤثرات الصوتية، مونتاج الفيديوهات القصيرة والسوشيال ميديا، الريندر والتصدير بأعلى جودة.</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title">الموشن جرافيك (Motion Graphics)</h3>
+            <p class="skill-group-list">تصميم الحركة، التحريك عبر Keyframes، تحريك النصوص والتايبوجرافي، الانتقالات المتحركة، المؤثرات البصرية، تحريك الشعارات، السرد البصري المتحرك.</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title">التصميم الجرافيكي (Graphic Design)</h3>
+            <p class="skill-group-list">التكوين البصري، التايبوجرافي، نظرية الألوان، تصميمات السوشيال ميديا، الإعلانات الإبداعية، عناصر الهوية البصرية، دمج ومعالجة الصور، وتنسيق التخطيطات.</p>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title">الإنتاج الإبداعي (Creative Production)</h3>
+            <p class="skill-group-list">السرد القصصي البصري، تطوير الأفكار الإبداعية، تخطيط المحتوى، الاتصال البصري، التوجيه الإبداعي، وإنتاج الوسائط الرقمية.</p>
+          </div>
+        </section>
+
+        <!-- 3. SOFTWARE & TOOLS -->
+        <section class="cv-section">
+          <h2 class="section-title">البرامج والأدوات</h2>
+          <ul class="tools-list">
+            <li><strong><span class="ltr">CapCut</span>:</strong> المونتاج الزمني المتقدم، تحريك العناصر والنصوص، المؤثرات البصرية، وتصدير الفيديو متعدد المنصات.</li>
+            <li><strong>منظومة ما بعد الإنتاج الرقمي:</strong> تحرير الفيديو غير الخطي، هندسة ومزامنة الصوت، تدريج الألوان، والقوالب الإعلانية.</li>
+            <li><strong><span class="ltr">Microsoft Office &amp; Google Workspace</span>:</strong> تخطيط المحتوى، إعداد السكريبتات، وجدولة وتسليم المشاريع سحابياً.</li>
+          </ul>
+        </section>
+
+        <!-- 4. SOFT SKILLS -->
+        <section class="cv-section">
+          <h2 class="section-title">المهارات الشخصية</h2>
+          <ul class="soft-skills-grid">
+            <li>التفكير الإبداعي</li>
+            <li>الدقة بالتفاصيل</li>
+            <li>إدارة الوقت</li>
+            <li>الالتزام بالمواعيد</li>
+            <li>التواصل مع العملاء</li>
+            <li>العمل الجماعي</li>
+            <li>حل المشكلات</li>
+            <li>سرعة التكيف</li>
+            <li>العمل تحت ضغط</li>
+            <li>التعلم الذاتي</li>
+          </ul>
+        </section>
+
+        <!-- 5. LANGUAGES -->
+        <section class="cv-section">
+          <h2 class="section-title">اللغات</h2>
+          <ul class="lang-list">
+            <li><strong>العربية:</strong> اللغة الأم</li>
+            <li><strong>الإنجليزية:</strong> إجادة مهنية جيدة جداً</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- MAIN COLUMN (Experience, Education, Extracurricular, Training, Projects) -->
+      <div class="col-main">
+        <!-- 1. PROFESSIONAL EXPERIENCE -->
+        <section class="cv-section">
+          <h2 class="section-title">الخبرات المهنية</h2>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-org">المركز العلمي (Scientific Center)</span>
+              <span class="entry-date">مايو 2026 – حتى الآن</span>
+            </div>
+            <p class="entry-subtitle">إنتاج ومونتاج الفيديو والمحتوى البصري</p>
+            <ul class="bullet-list">
+              <li>إنتاج ومونتاج سلسلة فيديوهات تعليمية وترويجية متكاملة بدءاً من تقطيع المشاهد وحتى معالجة الألوان ومزامنة الصوت.</li>
+              <li>صياغة محتوى بصري قصصي يعزز هوية المركز ويرفع تفاعل الجمهور عبر منصات التواصل الرقمي.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-org">ستريم زون (Stream Zone)</span>
+              <span class="entry-date">يناير 2026 – حتى الآن</span>
+            </div>
+            <p class="entry-subtitle">مونتاج الفيديو وتصميم الموشن جرافيك</p>
+            <ul class="bullet-list">
+              <li>تنفيذ فيديوهات الافتتاح الرسمية والعروض الترويجية بإيقاع بصري سريع وانتقالات متحركة احترافية.</li>
+              <li>توظيف التايبوجرافي المتحرك والمؤثرات الصوتية والبصرية لرفع معدل الاحتفاظ بالمشاهدين على المنصات الرقمية.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-org">شركة داش (Dash Company)</span>
+              <span class="entry-date">أكتوبر 2025 – نوفمبر 2026</span>
+            </div>
+            <p class="entry-subtitle">مونتاج الفيديو وصناعة المحتوى الإبداعي</p>
+            <ul class="bullet-list">
+              <li>التعاون مع فرق العمل الإبداعية لتنفيذ فيديوهات تسويقية وتصاميم رقمية متوافقة مع أهداف الحملات الإعلانية.</li>
+              <li>الحفاظ على اتساق الهوية البصرية وجودة الإخراج الفني للمشاريع ضمن جداول تسليم دقيقة.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-org">العمل الحر – مونتاج الفيديو والتصميم الجرافيكي</span>
+              <span class="entry-date">+20 عميل</span>
+            </div>
+            <p class="entry-subtitle">منتج محتوى بصري مستقل — إعلانات تجارية، محتوى تعليمي، وسوشيال ميديا</p>
+            <ul class="bullet-list">
+              <li>تنفيذ وتسليم أكثر من 35 مشروع فيديو إبداعي لأكثر من 20 عميلاً في قطاعات التعليم، المطاعم، التجزئة، العقارات، والسياحة.</li>
+              <li>إدارة مراحل ما بعد الإنتاج بالكامل من بناء الفكرة والإيقاع البصري إلى تحريك النصوص العربية وتصدير النسخ النهائية.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 2. EDUCATION -->
+        <section class="cv-section">
+          <h2 class="section-title">التعليم الأكاديمي</h2>
+          <div class="entry">
+            <div class="entry-header">
+              <span class="entry-org">جامعة بني سويف – كلية الآداب</span>
+              <span class="entry-date">سنة التخرج: 2026</span>
+            </div>
+            <p class="entry-subtitle" style="margin-bottom:0;">درجة الليسانس / البكالوريوس في الآداب (قسم نظم المعلومات والأرشيف الإلكتروني) &nbsp;•&nbsp; <strong>التقدير العام: جيد جداً</strong></p>
+          </div>
+        </section>
+
+        <!-- 3. EXTRACURRICULAR ACTIVITIES -->
+        <section class="cv-section">
+          <h2 class="section-title">الأنشطة الطلابية والتطوعية</h2>
+          <p class="compact-item">
+            <strong>مبادرة شباب يدير شباب (<span class="ltr">YLY</span>):</strong> منظم فعاليات &nbsp;|&nbsp;
+            <strong>إيناكتس نيو (<span class="ltr">Enactus New</span>):</strong> عضو نشاط طلابي &nbsp;|&nbsp;
+            <strong>برنامج رالي (<span class="ltr">Rally</span>):</strong> مدرب ريادة أعمال &nbsp;|&nbsp;
+            <strong><span class="ltr">IEEE</span>:</strong> مدرب ومنسق ورش عمل.
+          </p>
+          <p class="compact-item">
+            <strong>القيادة المجتمعية:</strong> منسق برامج في كرياتيفا بني سويف (<span class="ltr">Creativa Hub</span>) لتنظيم هاكاثون الصناعة الذكية وهاكاثون <span class="ltr">Next Gen</span>؛ قائد مجتمع <span class="ltr">Free Knowledge Hub</span> (+1,600 عضو)؛ والوصول ضمن <strong>أفضل 10 عالمياً في مسابقة <span class="ltr">Red Bull Basement</span></strong>.
+          </p>
+        </section>
+
+        <!-- 4. PROFESSIONAL TRAINING & CERTIFICATIONS -->
+        <section class="cv-section">
+          <h2 class="section-title">التدريب المهني والمسارات التدريبية</h2>
+          <p class="compact-item">
+            <strong>مركز إبداع مصر الرقمية – كرياتيفا بني سويف (<span class="ltr">MCIT / TIEC</span>):</strong> خبرة ميدانية في تنسيق الورش التقنية، فعاليات الابتكار الرقمي، وبرامج العمل الحر <span class="badge-tag">خبرة عملية موثقة</span>
+          </p>
+          <p class="compact-item">
+            <strong>مسارات كرياتيفا للإعلام الرقمي والإبداع:</strong> مونتاج الفيديو وصناعة المحتوى الرقمي • الموشن جرافيك والمؤثرات البصرية • التصميم الجرافيكي والاتصال البصري <span class="badge-tag">مسارات تطوير مستهدفة ومستمرة</span>
+          </p>
+        </section>
+
+        <!-- 5. SELECTED PROJECTS -->
+        <section class="cv-section">
+          <h2 class="section-title">أبرز المشاريع المختارة</h2>
+          <ul class="bullet-list">
+            <li><strong>الافتتاح الرسمي والعرض الترويجي لـ <span class="ltr">Stream Zone</span>:</strong> فيديو افتتاحي ديناميكي يجمع بين التقطيع الإيقاعي، تحريك النصوص، والمؤثرات الصوتية.</li>
+            <li><strong>السلسلة الترويجية للمركز العلمي:</strong> إنتاجات مرئية مؤسسية وتعليمية تبرز الهوية البصرية بأسلوب سردي واضح.</li>
+            <li><strong>حملات المنصات التعليمية:</strong> فيديوهات قصيرة عالية التفاعل لمنصة <em>إتقان، د. أحمد هاشم،</em> و<em>أ. أحمد عبد العاطي</em>.</li>
+            <li><strong>الإعلانات التجارية وقطاع التجزئة:</strong> إعلانات ترويجية لعلامات <span class="ltr">Tiny Town</span>، <span class="ltr">Sky Egypt</span>، <em>الألفي للأجهزة، هايبر الخديوي، فيلا 307،</em> و<em>لينو مشاوي</em>.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
