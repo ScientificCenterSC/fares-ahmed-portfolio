@@ -2,7 +2,7 @@
 
 **Live Portfolio:** [https://scientificcentersc.github.io/fares-ahmed-portfolio/](https://scientificcentersc.github.io/fares-ahmed-portfolio/)  
 **Candidate:** Fares Ahmed Khalf Allah (`فارس أحمد خلف الله`)  
-**Specialization:** Video Editor | Motion Graphics Artist | Graphic Designer  
+**Specialization:** Video Editor | Photographer | Graphic Designer (`مونتير فيديو | مصور | مصمم جرافيك`)  
 **Location:** Beni Suef, Egypt
 
 ---
@@ -18,7 +18,7 @@ A complete, pure **HTML5 / CSS3 / Vanilla JavaScript** bilingual creative portfo
   - Editable HTML/CSS source files included in [`cv-source/`](./cv-source/).
 - **Bilingual Animated HTML Portfolio ([`index.html`](./index.html)):**
   - **Arabic (`RTL`) default** with instant **English (`LTR`)** language switcher and `localStorage` persistence.
-  - **35 Verified Google Drive Video Productions** with extracted local poster thumbnails (`assets/images/thumbs/`), category filters (*Video Editing, Motion Graphics, Graphic Design, Advertisements, Social Media Content, Promotional Videos*), live search, and direct **in-page HD video playback** (`showreel` + `cinema modal`).
+  - **35 Verified Google Drive Video & Photography Productions** with extracted local poster thumbnails (`assets/images/thumbs/`), category filters (*Video Editing, Photography & Filming, Graphic Design, Advertisements, Social Media Content, Promotional Videos*), live search, and direct **in-page HD video playback** (`showreel` + `cinema modal`).
   - **Studio Profile Portrait (`assets/images/profile-studio.jpg`):** Original facial features and proportions 100% preserved and composited onto a dark editorial cinema studio backdrop.
   - **14 Reusable Development & Career Skill Guides** in [`skills/`](./skills/).
 

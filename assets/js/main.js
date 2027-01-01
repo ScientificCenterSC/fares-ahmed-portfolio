@@ -1,6 +1,6 @@
 /* ==========================================================================
    FARES AHMED KHALF ALLAH — BILINGUAL INTERACTIVE PORTFOLIO ENGINE
-   Arabic RTL (Default) + English LTR | On-Demand Drive Video Player | Filters
+   Video Editor | Photographer | Graphic Designer
    ========================================================================== */
 
 (function () {
@@ -11,7 +11,7 @@
   const CATEGORY_LABELS = {
     all: { ar: "الكل", en: "All Work" },
     "video-editing": { ar: "مونتاج فيديو", en: "Video Editing" },
-    "motion-graphics": { ar: "موشن جرافيك", en: "Motion Graphics" },
+    photography: { ar: "تصوير فوتوغرافي وفيديو", en: "Photography & Filming" },
     "graphic-design": { ar: "تصميم جرافيك", en: "Graphic Design" },
     advertisements: { ar: "إعلانات تجارية", en: "Advertisements" },
     "social-media": { ar: "محتوى سوشيال ميديا", en: "Social Media Content" },
@@ -20,8 +20,8 @@
 
   const I18N = {
     ar: {
-      metaTitle: "فارس أحمد خلف الله | مونتير فيديو ومصمم موشن جرافيك وجرافيك",
-      metaDesc: "معرض الأعمال الرسمي والسيرة الذاتية لـ فارس أحمد خلف الله — مونتير فيديو، مصمم موشن جرافيك، ومصمم جرافيك متخصص في السرد القصصي البصري والإنتاج الإبداعي.",
+      metaTitle: "فارس أحمد خلف الله | مونتير فيديو ومصور ومصمم جرافيك",
+      metaDesc: "معرض الأعمال الرسمي والسيرة الذاتية لـ فارس أحمد خلف الله — مونتير فيديو، مصور، ومصمم جرافيك متخصص في التصوير الإبداعي، المونتاج، والسرد القصصي البصري.",
       brandName: "فارس أحمد خلف الله",
       navShowreel: "العرض المرئي",
       navFeatured: "أبرز الأعمال",
@@ -31,26 +31,26 @@
       navSkills: "المهارات",
       navContact: "تواصل",
       langSwitchLabel: "English",
-      heroKicker: "CREATIVE PORTFOLIO • VIDEO & MOTION PRODUCTION",
+      heroKicker: "CREATIVE PORTFOLIO • VIDEO, PHOTOGRAPHY & DESIGN",
       heroName: "فارس أحمد خلف الله",
-      heroRole: "مونتير فيديو  |  مصمم موشن جرافيك  |  مصمم جرافيك",
-      heroIntro: "أحوّل الأفكار والملخصات التسويقية إلى قصص بصرية نابضة بالحياة ترفع التفاعل وتبني الهوية. خبرة عملية مع مؤسسات إبداعية وأكثر من 20 عميلاً في إنتاج الإعلانات التجارية، العروض الترويجية، ومحتوى منصات التواصل الاجتماعي.",
+      heroRole: "مونتير فيديو  |  مصور  |  مصمم جرافيك",
+      heroIntro: "أحوّل الأفكار والملخصات التسويقية إلى قصص بصرية نابضة بالحياة تجمع بين احترافية التصوير، دقة المونتاج، وقوة التصميم. خبرة عملية مع مؤسسات إبداعية وأكثر من 20 عميلاً في تصوير وإنتاج الإعلانات التجارية، العروض الترويجية، ومحتوى منصات التواصل الاجتماعي.",
       ctaViewWork: "استعراض أعمالي",
       ctaContact: "تواصل معي",
       ctaCvAr: "تحميل السيرة الذاتية (عربي PDF)",
       ctaCvEn: "تحميل السيرة الذاتية (English PDF)",
       metric1Val: "+35",
-      metric1Label: "إنتاج فيديو إبداعي موثق",
+      metric1Label: "مشروع تصوير ومونتاج موثق",
       metric2Val: "+20",
       metric2Label: "عميل وعلامة تجارية",
-      metric3Val: "Top 10",
-      metric3Label: "عالمياً في Red Bull Basement",
+      metric3Val: "2026",
+      metric3Label: "آداب نظم معلومات • جيد جداً",
       portraitTitle: "فارس أحمد خلف الله",
-      portraitSub: "بني سويف، مصر • مونتاج وموشن جرافيك",
+      portraitSub: "بني سويف، مصر • مونتير فيديو ومصور ومصمم جرافيك",
 
       showreelIndex: "01 / FEATURED SHOWREEL",
       showreelTitle: "العرض البصري المختار (Showreel)",
-      showreelSubtitle: "شاهد نماذج مباشرة من أقوى الإنتاجات الترويجية، الافتتاحيات المتحركة، والأفلام الإعلانية داخل الموقع.",
+      showreelSubtitle: "شاهد نماذج مباشرة من أقوى الإنتاجات المصورة، الفيديوهات الترويجية، والأفلام الإعلانية داخل الموقع.",
       showreelPlayBtn: "تشغيل العرض الآن",
       showreelSelectHeading: "اختر عرضاً للمشاهدة المباشرة",
       showreelDriveNote: "يعمل المشغل مباشرة عبر البث السحابي عالي الجودة مع إمكانية الفتح في نافذة مستقلة.",
@@ -58,11 +58,11 @@
 
       featuredIndex: "02 / FLAGSHIP PRODUCTIONS",
       featuredTitle: "أبرز المشاريع المختارة",
-      featuredSubtitle: "ستة أعمال رئيسية تمثل التنوع بين الموشن جرافيك، الأفلام الترويجية، الإعلانات التجارية، والبروموهات التعليمية.",
+      featuredSubtitle: "ستة أعمال رئيسية تمثل التنوع بين التصوير الميداني، الأفلام الترويجية، الإعلانات التجارية، والبروموهات التعليمية.",
 
       galleryIndex: "03 / COMPLETE VIDEO GALLERY",
-      galleryTitle: "مكتبة الفيديو والأعمال الإبداعية (35 مشروعاً)",
-      gallerySubtitle: "تصفح الأعمال حسب التخصص أو ابحث باسم العميل، وشاهد أي فيديو مباشرة داخل المنصة.",
+      galleryTitle: "مكتبة الفيديو والتصوير الإبداعي (35 مشروعاً)",
+      gallerySubtitle: "تصفح الأعمال حسب التخصص (مونتاج، تصوير، تصميم جرافيك، إعلانات) أو ابحث باسم العميل، وشاهد أي فيديو مباشرة داخل المنصة.",
       searchPlaceholder: "ابحث باسم المشروع أو العميل...",
       showAllBtn: "عرض كافة المشاريع (35 مشروعاً)",
       showLessBtn: "عرض عدد أقل",
@@ -71,43 +71,43 @@
 
       aboutIndex: "04 / ABOUT & CREATIVE IDENTITY",
       aboutTitle: "نبذة عني وفلسفة العمل الإبداعي",
-      aboutSubtitle: "مزيج بين الدراسة الأكاديمية في نظم المعلومات، الحس الفني البصري، والقيادة الميدانية في بيئة الابتكار.",
-      aboutP1: "أنا فارس أحمد خلف الله، مونتير فيديو ومصمم موشن جرافيك وجرافيك من بني سويف، مصر. أؤمن بأن المونتاج الاحترافي يتجاوز مجرد تقطيع المشاهد؛ إنه هندسة للإيقاع والشعور تقود المشاهد من اللحظة الأولى وحتى الرسالة النهائية.",
-      aboutP2: "عملت مع مؤسسات وفرق إبداعية مثل المركز العلمي (Scientific Center)، وستريم زون (Stream Zone)، وشركة داش (Dash Company)، إلى جانب تقديم أكثر من 35 مشروعاً مرئياً لأكثر من 20 عميلاً في قطاعات التعليم، المطاعم، التجزئة، العقارات، والسياحة.",
-      aboutP3: "إلى جانب عملي الإبداعي، ساهمت كمنسق برامج في مركز إبداع مصر الرقمية (Creativa Hub Beni-Suef) في تنظيم هاكاثونات وفعاليات كبرى، وقُدت مجتمع Free Knowledge Hub (+1,600 عضو)، ووصلت ضمن أفضل 10 فرق عالمياً في مسابقة Red Bull Basement.",
-      aboutCard1Title: "سرد قصصي عالي الاحتفاظ",
-      aboutCard1Text: "بناء خطاف بصري (Visual Hook) مدروس في أول 3 ثوانٍ مع إيقاع صوتي وحركي يحافظ على انتباه المشاهد.",
-      aboutCard2Title: "هوية بصرية وتايبوجرافي متقن",
-      aboutCard2Text: "توظيف تحريك النصوص العربية، تناسق الألوان، والتكوين الجرافيكي لخدمة الرسالة التسويقية بوضوح.",
-      aboutCard3Title: "انضباط والتزام بالمواعيد",
-      aboutCard3Text: "تنظيم دقيق لمراحل ما بعد الإنتاج يضمن تسليم المشاريع بأعلى جودة ضمن الجداول الزمنية المحددة.",
-      aboutCard4Title: "نسختان للسيرة الذاتية (A4)",
-      aboutCard4Text: "سيرة ذاتية احترافية من صفحة واحدة بتصميم CV Flow Basic متاحة للتحميل الفوري بالعربية والإنجليزية.",
+      aboutSubtitle: "مزيج متكامل بين عين المصور، إيقاع المونتير، وحس المصمم الجرافيكي.",
+      aboutP1: "أنا فارس أحمد خلف الله، مونتير فيديو ومصور ومصمم جرافيك من بني سويف، مصر. أؤمن بأن العمل البصري الناجح يبدأ من زاوية الكاميرا والإضاءة في موقع التصوير، ويكتمل على خط المونتاج وتناسق الألوان والتصميم الجرافيكي.",
+      aboutP2: "عملت مع مؤسسات وفرق إبداعية مثل المركز العلمي (Scientific Center)، وستريم زون (Stream Zone)، وشركة داش (Dash Company)، إلى جانب تصوير ومونتاج أكثر من 35 مشروعاً مرئياً لأكثر من 20 عميلاً في قطاعات التعليم، المطاعم، التجزئة، العقارات، والسياحة.",
+      aboutP3: "أجمع بين خلفيتي الأكاديمية في كلية الآداب (قسم نظم المعلومات والأرشيف الإلكتروني – بتقدير جيد جداً) والنشاط الفعال في المنظمات الطلابية والمبادرات التنموية مثل YLY وEnactus New وRally وIEEE ومركز إبداع مصر الرقمية (Creativa Hub).",
+      aboutCard1Title: "تصوير ميداني وإضاءة مدروسة",
+      aboutCard1Text: "اختيار زوايا الكاميرا، تكوين الكادر، وضبط الإضاءة لإبراز تفاصيل المنتجات والأماكن والأشخاص بواقعية وجاذبية.",
+      aboutCard2Title: "مونتاج وسرد قصصي عالي الاحتفاظ",
+      aboutCard2Text: "بناء خطاف بصري (Visual Hook) قوي في أول 3 ثوانٍ مع إيقاع صوتي وبصري يحافظ على انتباه المشاهد.",
+      aboutCard3Title: "تصميم جرافيكي وهوية متسقة",
+      aboutCard3Text: "توظيف التايبوجرافي، تناسق الألوان، والتكوين الجرافيكي لخدمة الرسالة التسويقية بوضوح.",
+      aboutCard4Title: "نسختان للسيرة الذاتية (PDF)",
+      aboutCard4Text: "سيرة ذاتية احترافية من صفحة واحدة A4 بتصميم CV Flow Basic متاحة للتحميل الفوري بالعربية والإنجليزية.",
 
       expIndex: "05 / CAREER, EDUCATION & ACTIVITIES",
       expTitle: "الخبرات المهنية والمسار الأكاديمي",
-      expSubtitle: "سجل عملي يجمع بين الإنتاج البصري للمؤسسات، العمل الحر، التعليم الجامعي، والأنشطة الطلابية.",
+      expSubtitle: "سجل عملي يجمع بين التصوير والمونتاج للمؤسسات، العمل الحر، التعليم الجامعي، والأنشطة الطلابية.",
       expColTitle: "الخبرات المهنية",
       exp1Org: "المركز العلمي (Scientific Center)",
       exp1Date: "مايو 2026 – حتى الآن",
-      exp1Role: "إنتاج ومونتاج الفيديو والمحتوى البصري",
-      exp1B1: "إنتاج ومونتاج سلسلة فيديوهات تعليمية وترويجية متكاملة بدءاً من تقطيع المشاهد وحتى معالجة الألوان ومزامنة الصوت.",
+      exp1Role: "تصوير ومونتاج الفيديو وإنتاج المحتوى البصري",
+      exp1B1: "تصوير وإنتاج ومونتاج سلسلة فيديوهات تعليمية وترويجية متكاملة بدءاً من التصوير الميداني وتقطيع المشاهد وحتى معالجة الألوان ومزامنة الصوت.",
       exp1B2: "صياغة محتوى بصري قصصي يعزز الهوية المؤسسية ويرفع تفاعل الجمهور عبر المنصات الرقمية.",
       exp2Org: "ستريم زون (Stream Zone)",
       exp2Date: "يناير 2026 – حتى الآن",
-      exp2Role: "مونتاج الفيديو وتصميم الموشن جرافيك",
-      exp2B1: "تنفيذ فيديوهات الافتتاح الرسمية والعروض الترويجية بإيقاع بصري سريع وانتقالات متحركة احترافية.",
-      exp2B2: "توظيف التايبوجرافي المتحرك والمؤثرات الصوتية والبصرية لرفع معدل الاحتفاظ بالمشاهدين.",
+      exp2Role: "مونتاج الفيديو والتصوير الإبداعي",
+      exp2B1: "تصوير وتنفيذ فيديوهات الافتتاح الرسمية والعروض الترويجية بإيقاع بصري سريع وانتقالات احترافية جذابة.",
+      exp2B2: "توظيف زوايا التصوير المميزة، المؤثرات الصوتية، والتشطيب اللوني لرفع معدل الاحتفاظ بالمشاهدين.",
       exp3Org: "شركة داش (Dash Company)",
       exp3Date: "أكتوبر 2025 – نوفمبر 2026",
-      exp3Role: "مونتاج الفيديو وصناعة المحتوى الإبداعي",
-      exp3B1: "التعاون مع فرق العمل الإبداعية لتنفيذ فيديوهات تسويقية وتصاميم رقمية متوافقة مع أهداف الحملات الإعلانية.",
+      exp3Role: "مونتاج الفيديو والتصوير والتصميم الرقمي",
+      exp3B1: "التعاون مع فرق العمل الإبداعية لتصوير وتنفيذ فيديوهات تسويقية وتصاميم جرافيكية متوافقة مع أهداف الحملات الإعلانية.",
       exp3B2: "الحفاظ على اتساق الهوية البصرية وجودة الإخراج الفني للمشاريع ضمن جداول تسليم دقيقة.",
-      exp4Org: "العمل الحر – مونتاج الفيديو والتصميم الجرافيكي",
+      exp4Org: "العمل الحر – مونتاج الفيديو والتصوير والتصميم الجرافيكي",
       exp4Date: "+20 عميل",
-      exp4Role: "منتج محتوى بصري مستقل — إعلانات تجارية، تعليم، وسوشيال ميديا",
-      exp4B1: "تنفيذ وتسليم أكثر من 35 مشروع فيديو إبداعي لأكثر من 20 عميلاً في قطاعات التعليم، المطاعم، التجزئة، العقارات، والسياحة.",
-      exp4B2: "إدارة مراحل ما بعد الإنتاج بالكامل من بناء الفكرة والإيقاع البصري إلى تحريك النصوص وتصدير النسخ النهائية.",
+      exp4Role: "مصور ومونتير ومصمم مستقل — إعلانات تجارية، تعليم، وسوشيال ميديا",
+      exp4B1: "تصوير ومونتاج وتسليم أكثر من 35 مشروعاً إبداعياً لأكثر من 20 عميلاً في قطاعات التعليم، المطاعم، التجزئة، العقارات، والسياحة.",
+      exp4B2: "إدارة مراحل الإنتاج وما بعد الإنتاج بالكامل من التصوير وبناء الإيقاع البصري إلى تصحيح الألوان وتصدير النسخ النهائية.",
 
       eduLabel: "التعليم الأكاديمي",
       eduTitle: "جامعة بني سويف – كلية الآداب",
@@ -115,23 +115,23 @@
       eduGrade: "التقدير العام: جيد جداً",
 
       extraLabel: "الأنشطة الطلابية والتطوعية",
-      extraTitle: "المشاركة الطلابية والقيادة المجتمعية",
-      extraYlyRole: "منظم فعاليات وأنشطة شبابية",
+      extraTitle: "المشاركة في الأنشطة والمنظمات الطلابية",
+      extraYlyRole: "منظم فعاليات وأنشطة طلابية",
       extraEnactusRole: "عضو نشاط طلابي وعمل جماعي",
-      extraRallyRole: "مدرب ريادة أعمال ونماذج أعمال",
-      extraIeeeRole: "مدرب ومنسق ورش عمل",
-      extraImpact: "منسق برامج في كرياتيفا بني سويف (تنظيم هاكاثون الصناعة الذكية وNext Gen) • قائد مجتمع Free Knowledge Hub (+1,600 عضو) • ضمن أفضل 10 عالمياً في مسابقة Red Bull Basement.",
+      extraRallyRole: "مدرب ريادة أعمال وتطوير مهارات",
+      extraIeeeRole: "مدرب ومنسق ورش عمل طلابية",
+      extraImpact: "مشاركة فاعلة في العمل الجماعي، تنظيم الفعاليات الشبابية، وتطوير مهارات التواصل والتعاون داخل البيئة الجامعية.",
 
       trainLabel: "التدريب المهني والمسارات التدريبية",
       trainTitle: "مركز إبداع مصر الرقمية – كرياتيفا (Creativa Hub)",
-      trainVerified: "خبرة ميدانية موثقة: تنسيق وإدارة الورش التدريبية، فعاليات الابتكار الرقمي، وبرامج العمل الحر في Creativa Hub Beni-Suef.",
-      trainTracks: "مسارات التطوير المهني للإعلام الرقمي (مسارات مستمرة ومستهدفة): مونتاج الفيديو وصناعة المحتوى الرقمي • الموشن جرافيك والمؤثرات البصرية • التصميم الجرافيكي والاتصال البصري.",
+      trainVerified: "خبرة عملية موثقة: مشاركة وتنسيق للورش التقنية، فعاليات الابتكار الرقمي، وبرامج العمل الحر في Creativa Hub Beni-Suef.",
+      trainTracks: "مسارات التطوير المهني للإعلام الرقمي (مسارات مستمرة ومستهدفة): مونتاج الفيديو وصناعة المحتوى الرقمي • التصوير والإنتاج المرئي • التصميم الجرافيكي والاتصال البصري.",
 
       skillsIndex: "06 / CAPABILITIES & TOOLKIT",
       skillsTitle: "المهارات التقنية والشخصية",
-      skillsSubtitle: "منظومة متكاملة من المهارات الفنية في المونتاج والموشن والتصميم، مدعومة بمهارات تواصل وتنظيم عالية.",
+      skillsSubtitle: "منظومة متكاملة من المهارات الفنية في المونتاج والتصوير والتصميم الجرافيكي، مدعومة بمهارات تواصل وتنظيم عالية.",
       skCat1Title: "مونتاج الفيديو (Video Editing)",
-      skCat2Title: "الموشن جرافيك (Motion Graphics)",
+      skCat2Title: "التصوير الفوتوغرافي والفيديو (Photography)",
       skCat3Title: "التصميم الجرافيكي (Graphic Design)",
       skCat4Title: "الإنتاج الإبداعي (Creative Production)",
       skToolsTitle: "البرامج وأدوات الإنتاج الموثقة",
@@ -139,7 +139,7 @@
 
       contactIndex: "07 / DIRECT CONTACT",
       contactTitle: "لنصنع مشروعك البصري القادم",
-      contactSubtitle: "متاح للتعاون في مشاريع مونتاج الفيديو، الموشن جرافيك، الإعلانات التجارية، وصناعة المحتوى الإبداعي.",
+      contactSubtitle: "متاح للتعاون في مشاريع التصوير، مونتاج الفيديو، التصميم الجرافيكي، والإعلانات التجارية.",
       contactWhatsAppBtn: "تواصل عبر واتساب الآن",
       contactPhoneLabel: "رقم الهاتف",
       contactWaLabel: "واتساب مباشر",
@@ -151,12 +151,12 @@
       modalContributionLabel: "المساهمة الإبداعية:",
       modalClientLabel: "العميل / الجهة:",
       modalCloseAria: "إغلاق مشغل الفيديو",
-      footerRights: "جميع الحقوق محفوظة © 2026 فارس أحمد خلف الله — مونتير فيديو ومصمم موشن جرافيك وجرافيك."
+      footerRights: "جميع الحقوق محفوظة © 2026 فارس أحمد خلف الله — مونتير فيديو ومصور ومصمم جرافيك."
     },
 
     en: {
-      metaTitle: "Fares Ahmed Khalf Allah | Video Editor, Motion Graphics Artist & Graphic Designer",
-      metaDesc: "Official creative portfolio and one-page CV of Fares Ahmed Khalf Allah — Video Editor, Motion Graphics Artist, and Graphic Designer specializing in visual storytelling.",
+      metaTitle: "Fares Ahmed Khalf Allah | Video Editor, Photographer & Graphic Designer",
+      metaDesc: "Official creative portfolio and one-page CV of Fares Ahmed Khalf Allah — Video Editor, Photographer, and Graphic Designer specializing in visual storytelling.",
       brandName: "Fares Ahmed Khalf",
       navShowreel: "Showreel",
       navFeatured: "Featured",
@@ -166,26 +166,26 @@
       navSkills: "Skills",
       navContact: "Contact",
       langSwitchLabel: "العربية",
-      heroKicker: "CREATIVE PORTFOLIO • VIDEO & MOTION PRODUCTION",
+      heroKicker: "CREATIVE PORTFOLIO • VIDEO, PHOTOGRAPHY & DESIGN",
       heroName: "Fares Ahmed Khalf Allah",
-      heroRole: "Video Editor  |  Motion Graphics Artist  |  Graphic Designer",
-      heroIntro: "Transforming concepts and marketing briefs into high-retention visual stories. Experienced across creative teams, organizations, and 20+ freelance clients delivering commercial ads, brand showreels, motion graphics, and short-form social campaigns.",
+      heroRole: "Video Editor  |  Photographer  |  Graphic Designer",
+      heroIntro: "Transforming concepts and marketing briefs into engaging visual stories combining camera craft, rhythmic video editing, and clean graphic design. Experienced across creative teams, organizations, and 20+ freelance clients.",
       ctaViewWork: "View My Work",
       ctaContact: "Contact Me",
       ctaCvAr: "Download Arabic CV (PDF)",
       ctaCvEn: "Download English CV (PDF)",
       metric1Val: "35+",
-      metric1Label: "Verified Video Productions",
+      metric1Label: "Filmed & Edited Productions",
       metric2Val: "20+",
       metric2Label: "Clients & Brand Campaigns",
-      metric3Val: "Top 10",
-      metric3Label: "Globally in Red Bull Basement",
+      metric3Val: "2026",
+      metric3Label: "B.A. Faculty of Arts • Very Good",
       portraitTitle: "Fares Ahmed Khalf Allah",
-      portraitSub: "Beni Suef, Egypt • Video & Motion Artist",
+      portraitSub: "Beni Suef, Egypt • Video Editor & Photographer",
 
       showreelIndex: "01 / FEATURED SHOWREEL",
       showreelTitle: "Featured Production Showreel",
-      showreelSubtitle: "Watch flagship brand launches, widescreen promotional films, and motion productions directly inside the portfolio.",
+      showreelSubtitle: "Watch flagship brand launches, widescreen promotional films, and filmed productions directly inside the portfolio.",
       showreelPlayBtn: "Play Featured Reel",
       showreelSelectHeading: "Select a Highlight Reel",
       showreelDriveNote: "Streamed on-demand in HD with direct Google Drive backup playback.",
@@ -193,11 +193,11 @@
 
       featuredIndex: "02 / FLAGSHIP PRODUCTIONS",
       featuredTitle: "Featured Creative Projects",
-      featuredSubtitle: "Six signature productions spanning motion graphics, brand showreels, commercial ads, and educational campaigns.",
+      featuredSubtitle: "Six signature productions spanning creative videography, brand showreels, commercial ads, and educational campaigns.",
 
       galleryIndex: "03 / COMPLETE VIDEO GALLERY",
-      galleryTitle: "Interactive Video Gallery (35 Projects)",
-      gallerySubtitle: "Filter by creative discipline or search by client/brand, and play any project directly inside the cinema viewer.",
+      galleryTitle: "Interactive Video & Photography Gallery (35 Projects)",
+      gallerySubtitle: "Filter by discipline (Video Editing, Photography & Filming, Graphic Design, Advertisements) or search by client, and watch directly inside the viewer.",
       searchPlaceholder: "Search by project title or client...",
       showAllBtn: "Show All 35 Projects",
       showLessBtn: "Show Fewer Projects",
@@ -206,43 +206,43 @@
 
       aboutIndex: "04 / ABOUT & CREATIVE IDENTITY",
       aboutTitle: "About Me & Creative Philosophy",
-      aboutSubtitle: "Combining academic training in Information Systems, visual storytelling craft, and hands-on ecosystem leadership.",
-      aboutP1: "I am Fares Ahmed Khalf Allah, a Video Editor, Motion Graphics Artist, and Graphic Designer based in Beni Suef, Egypt. Great editing goes far beyond cutting clips—it is the architecture of rhythm, emotion, and visual clarity that holds attention from the first frame to the final call-to-action.",
-      aboutP2: "I have collaborated with organizations and creative teams including Scientific Center, Stream Zone, and Dash Company, while independently delivering 35+ creative video productions for more than 20 clients across education, F&B, retail, real estate, and travel.",
-      aboutP3: "Alongside creative production, I served as Program Coordinator at Creativa Innovation Hub Beni-Suef organizing major hackathons and workshops, led the 1,600+ member Free Knowledge Hub community, and reached the Global Top 10 in the Red Bull Basement competition.",
-      aboutCard1Title: "High-Retention Storytelling",
-      aboutCard1Text: " deliberate 3-second visual hooks paired with rhythmic sound and motion pacing built to maximize viewer retention.",
-      aboutCard2Title: "Motion & Graphic Precision",
-      aboutCard2Text: "Kinetic typography, cohesive color theory, and clean layout composition tailored to every brand's identity.",
-      aboutCard3Title: "Reliable Post-Production",
-      aboutCard3Text: "Structured editing pipelines ensuring consistent visual quality and on-time delivery under tight deadlines.",
+      aboutSubtitle: "Uniting a photographer's eye for framing, an editor's sense of rhythm, and a designer's visual clarity.",
+      aboutP1: "I am Fares Ahmed Khalf Allah, a Video Editor, Photographer, and Graphic Designer based in Beni Suef, Egypt. Impactful visual content begins on location with thoughtful framing and lighting, and comes alive in post-production through purposeful pacing, color grading, and graphic polish.",
+      aboutP2: "I have collaborated with organizations and creative teams including Scientific Center, Stream Zone, and Dash Company, while shooting and editing 35+ creative productions for more than 20 clients across education, F&B, retail, real estate, and travel.",
+      aboutP3: "Alongside creative production, I earned my Bachelor's Degree from Beni Suef University – Faculty of Arts (Information Systems & Electronic Archives, Grade: Very Good) and actively contributed across student organizations including YLY, Enactus New, Rally, IEEE, and Creativa Innovation Hub.",
+      aboutCard1Title: "Camera Craft & Lighting",
+      aboutCard1Text: "Thoughtful framing, exposure control, and on-location shooting for products, venues, portraits, and brand commercials.",
+      aboutCard2Title: "High-Retention Video Editing",
+      aboutCard2Text: "Deliberate 3-second visual hooks paired with rhythmic audio-visual pacing built to maximize viewer retention.",
+      aboutCard3Title: "Graphic & Visual Identity",
+      aboutCard3Text: "Typography, cohesive color theory, and clean layout composition tailored to every brand's identity.",
       aboutCard4Title: "Bilingual One-Page CVs",
-      aboutCard4Text: "Print-ready, ATS-friendly A4 CVs in the CV Flow Basic two-column format available in both Arabic and English.",
+      aboutCard4Text: "Print-ready, ATS-friendly A4 PDF CVs in the CV Flow Basic two-column format available in both Arabic and English.",
 
       expIndex: "05 / CAREER, EDUCATION & ACTIVITIES",
-      expTitle: "Experience, Education & Leadership",
-      expSubtitle: "A verified track record across creative organizations, freelance production, university achievement, and student leadership.",
+      expTitle: "Experience, Education & Student Activities",
+      expSubtitle: "A verified track record across creative organizations, freelance production, university achievement, and student involvement.",
       expColTitle: "Professional Experience",
       exp1Org: "Scientific Center",
       exp1Date: "May 2026 – Present",
-      exp1Role: "Creative Video Production & Visual Content",
-      exp1B1: "Produce multi-part educational and promotional videos from raw timeline cutting to color grading and audio polish.",
+      exp1Role: "Videography, Video Editing & Visual Content Production",
+      exp1B1: "Shoot, edit, and produce multi-part educational and promotional videos from on-site filming to color grading and audio polish.",
       exp1B2: "Craft structured visual narratives and branded social media reels tailored to student and community engagement.",
       exp2Org: "Stream Zone",
       exp2Date: "January 2026 – Present",
-      exp2Role: "Video Editing & Motion Graphics Production",
-      exp2B1: "Edit official brand opening sequences, promotional showreels, and fast-paced digital content with dynamic transitions.",
-      exp2B2: "Integrate animated typography, visual effects, and rhythmic sound design to maximize viewer retention.",
+      exp2Role: "Video Editing & Creative Photography / Filming",
+      exp2B1: "Film and edit official brand opening sequences, promotional videos, and fast-paced digital content with clean transitions.",
+      exp2B2: "Combine dynamic camera angles, rhythmic sound design, and color grading to maximize viewer retention.",
       exp3Org: "Dash Company",
       exp3Date: "October 2025 – November 2026",
-      exp3Role: "Creative Video Editing & Digital Media",
-      exp3B1: "Collaborated within creative teams to deliver promotional video edits and visual marketing assets on tight schedules.",
+      exp3Role: "Video Editing, Photography & Graphic Content",
+      exp3B1: "Collaborated within creative teams to shoot and deliver promotional video edits and visual marketing assets on schedule.",
       exp3B2: "Maintained visual consistency across campaign deliverables through clean layout composition and color treatment.",
-      exp4Org: "Freelance Video Editing & Graphic Design",
+      exp4Org: "Freelance Video Editing, Photography & Graphic Design",
       exp4Date: "20+ Clients",
-      exp4Role: "Independent Creative Producer — Commercial, Educational & Social Media",
-      exp4B1: "Delivered 35+ creative video projects for 20+ clients across education, F&B, retail, real estate, and travel sectors.",
-      exp4B2: "Managed end-to-end production including concept pacing, kinetic Arabic captions, sound effects, and platform mastering.",
+      exp4Role: "Independent Photographer, Video Editor & Graphic Designer",
+      exp4B1: "Shot, edited, and delivered 35+ creative visual projects for 20+ clients across education, F&B, retail, real estate, and travel.",
+      exp4B2: "Managed full production workflows from filming and timeline pacing to Arabic captions, color grading, and platform exports.",
 
       eduLabel: "Education",
       eduTitle: "Beni Suef University – Faculty of Arts",
@@ -250,31 +250,31 @@
       eduGrade: "Academic Grade: Very Good",
 
       extraLabel: "Extracurricular Activities & Student Organizations",
-      extraTitle: "Student Involvement & Community Leadership",
-      extraYlyRole: "Event & Youth Activity Organizer",
+      extraTitle: "Student Organizations & Teamwork",
+      extraYlyRole: "Event & Activity Organizer",
       extraEnactusRole: "Student Organization Member",
-      extraRallyRole: "Entrepreneurship & BMC Trainer",
+      extraRallyRole: "Entrepreneurship & Skills Trainer",
       extraIeeeRole: "Workshop Trainer & Coordinator",
-      extraImpact: "Program Coordinator at Creativa Hub Beni-Suef (Smart Industry & Next Gen Hackathons) • Community Lead at Free Knowledge Hub (1,600+ members) • Global Top 10 Finalist in Red Bull Basement.",
+      extraImpact: "Active participation in student life, event organization, collaborative teamwork, and professional development across campus communities.",
 
       trainLabel: "Professional Training & Certifications",
       trainTitle: "Creativa Innovation Hub (MCIT / TIEC)",
-      trainVerified: "Verified Practical Ecosystem Experience: Coordinated technical workshops, digital innovation events, and freelancing readiness sessions at Creativa Hub Beni-Suef.",
-      trainTracks: "Creative Media Professional Learning Paths (Ongoing & Targeted Tracks): Video Editing & Digital Content Creation • Motion Graphics & Visual Effects • Graphic Design & Visual Communication.",
+      trainVerified: "Verified Practical Experience: Coordinated technical workshops, digital innovation events, and freelancing readiness sessions at Creativa Hub Beni-Suef.",
+      trainTracks: "Creative Media Professional Learning Paths (Ongoing & Targeted Tracks): Video Editing & Digital Content Creation • Photography & Visual Production • Graphic Design & Visual Communication.",
 
       skillsIndex: "06 / CAPABILITIES & TOOLKIT",
       skillsTitle: "Technical & Soft Skills",
-      skillsSubtitle: "Comprehensive capabilities across post-production, motion design, and graphic composition paired with disciplined collaboration.",
+      skillsSubtitle: "Comprehensive capabilities across video editing, photography & filming, and graphic design paired with disciplined collaboration.",
       skCat1Title: "Video Editing",
-      skCat2Title: "Motion Graphics",
+      skCat2Title: "Photography & Filming",
       skCat3Title: "Graphic Design",
       skCat4Title: "Creative Production",
-      skToolsTitle: "Verified Software & Workflow Tools",
+      skToolsTitle: "Verified Software & Production Tools",
       skSoftTitle: "Professional Soft Skills",
 
       contactIndex: "07 / DIRECT CONTACT",
-      contactTitle: "Let's Build Your Next Visual Story",
-      contactSubtitle: "Available for video editing, motion graphics, commercial ads, and creative content production.",
+      contactTitle: "Let's Shoot & Edit Your Next Visual Story",
+      contactSubtitle: "Available for photography, videography, video editing, commercial ads, and graphic design.",
       contactWhatsAppBtn: "Message on WhatsApp",
       contactPhoneLabel: "Phone Number",
       contactWaLabel: "Direct WhatsApp",
@@ -286,7 +286,7 @@
       modalContributionLabel: "Creative Contribution:",
       modalClientLabel: "Client / Brand:",
       modalCloseAria: "Close video player",
-      footerRights: "© 2026 Fares Ahmed Khalf Allah — Video Editor, Motion Graphics Artist & Graphic Designer."
+      footerRights: "© 2026 Fares Ahmed Khalf Allah — Video Editor, Photographer & Graphic Designer."
     }
   };
 
@@ -295,27 +295,27 @@
       ar: ["قص وتقطيع المشاهد", "التحرير الزمني (Timeline)", "الانتقالات الاحترافية", "تصحيح الألوان", "تدريج الألوان السينمائي", "مزامنة الصوت", "المؤثرات الصوتية (Sound Design)", "مونتاج الفيديوهات القصيرة", "إنتاج فيديوهات السوشيال ميديا", "الريندر والتصدير عالي الجودة"],
       en: ["Video Cutting & Trimming", "Timeline Editing", "Seamless Transitions", "Color Correction", "Color Grading", "Audio Synchronization", "Sound Design", "Short-Form Video Editing", "Social Media Video Production", "Video Rendering & Exporting"]
     },
-    motionGraphics: {
-      ar: ["تصميم الحركة (Motion Design)", "التحريك عبر Keyframes", "تحريك النصوص", "الانتقالات المتحركة", "المؤثرات البصرية (VFX)", "تحريك الشعارات", "التايبوجرافي المتحرك", "السرد البصري المتحرك"],
-      en: ["Motion Design", "Keyframe Animation", "Text Animation", "Animated Transitions", "Visual Effects (VFX)", "Logo Animation", "Animated Typography", "Motion-Based Storytelling"]
+    photography: {
+      ar: ["التصوير الفوتوغرافي الاحترافي", "تصوير الفيديو الإعلاني (Videography)", "تصوير المنتجات والأطعمة", "تصوير الفعاليات والبورتريه", "ضبط الإضاءة والتعريض", "زوايا وتكوين الكادر", "حركة الكاميرا الميدانية", "التغطية المصورة الميدانية"],
+      en: ["Commercial Photography", "Promotional Videography", "Product & Food Photography", "Event & Portrait Photography", "Lighting & Exposure Setup", "Camera Framing & Angles", "Dynamic Camera Movement", "On-Location Visual Coverage"]
     },
     graphicDesign: {
       ar: ["التكوين البصري", "التايبوجرافي", "نظرية الألوان", "تصميمات السوشيال ميديا", "الإعلانات الإبداعية", "عناصر الهوية البصرية", "دمج ومعالجة الصور", "تنسيق التخطيطات (Layout)"],
-      en: ["Visual Composition", "Typography", "Color Theory", "Social Media Designs", "Advertising Creatives", "Branding Elements", "Image Manipulation", "Layout Design"]
+      en: ["Visual Composition", "Typography", "Color Theory", "Social Media Designs", "Advertising Creatives", "Branding Elements", "Image Retouching & Manipulation", "Layout Design"]
     },
     creativeProduction: {
-      ar: ["السرد القصصي البصري", "تطوير الأفكار الإبداعية", "تخطيط المحتوى", "الاتصال البصري", "التوجيه الإبداعي", "إنتاج الوسائط الرقمية"],
-      en: ["Visual Storytelling", "Creative Concept Development", "Content Planning", "Visual Communication", "Creative Direction", "Digital Media Production"]
+      ar: ["السرد القصصي البصري", "تطوير الأفكار الإبداعية", "تخطيط المحتوى", "التحضير الميداني للتصوير", "التوجيه الإبداعي", "إنتاج الوسائط الرقمية"],
+      en: ["Visual Storytelling", "Creative Concept Development", "Content Planning", "Pre-Shoot Preparation", "Creative Direction", "Digital Media Production"]
     },
     tools: {
       ar: [
-        "CapCut — المونتاج الزمني، التحريك بـ Keyframes، المؤثرات وتصدير المنصات",
-        "منظومة المونتاج غير الخطي ومعالجة الصوت والألوان (NLE Post-Production)",
-        "Microsoft Office & Google Workspace — تخطيط المحتوى، السكريبتات، والتسليم السحابي"
+        "CapCut — المونتاج الزمني المتقدم، المؤثرات الصوتية والبصرية، وتصدير الفيديو متعدد المنصات",
+        "معدات التصوير ومنظومة ما بعد الإنتاج — التصوير الميداني، ضبط الإضاءة والصوت، وتدريج الألوان",
+        "Microsoft Office & Google Workspace — تخطيط المحتوى، إعداد السكريبتات، والتسليم السحابي"
       ],
       en: [
-        "CapCut — Timeline NLE, Keyframe Motion, Visual FX & Multi-Platform Mastering",
-        "Digital Post-Production Pipeline — Audio Sync, Color Grading & Graphic Overlays",
+        "CapCut — Timeline Video Editing, Audio/Visual Polish, Captions & Multi-Platform Mastering",
+        "Camera & Post-Production Workflow — On-Location Shooting, Lighting/Audio Setup & Color Grading",
         "Microsoft Office & Google Workspace — Scripting, Content Schedules & Cloud Delivery"
       ]
     },
@@ -335,7 +335,6 @@
 
   const projects = window.PORTFOLIO_PROJECTS || [];
 
-  // Safe initial language lookup (Arabic is default)
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "en" || saved === "ar") {
@@ -360,7 +359,7 @@
   function renderSkillClouds() {
     const map = [
       ["skills-video-editing", SKILL_DATA.videoEditing[currentLang]],
-      ["skills-motion-graphics", SKILL_DATA.motionGraphics[currentLang]],
+      ["skills-photography", SKILL_DATA.photography[currentLang]],
       ["skills-graphic-design", SKILL_DATA.graphicDesign[currentLang]],
       ["skills-creative-prod", SKILL_DATA.creativeProduction[currentLang]],
       ["skills-tools-list", SKILL_DATA.tools[currentLang]],
@@ -386,7 +385,6 @@
     const iframeWrap = document.getElementById("showreel-iframe-wrap");
     const tabsContainer = document.getElementById("showreel-tabs");
 
-    // Reset active playback when switching tabs or language
     if (iframeWrap) {
       iframeWrap.classList.remove("is-playing");
       iframeWrap.innerHTML = "";
@@ -507,7 +505,7 @@
   function renderFilterChips() {
     const bar = document.getElementById("gallery-filter-bar");
     if (!bar) return;
-    const keys = ["all", "video-editing", "motion-graphics", "graphic-design", "advertisements", "social-media", "promotional"];
+    const keys = ["all", "video-editing", "photography", "graphic-design", "advertisements", "social-media", "promotional"];
     bar.innerHTML = keys
       .map((key) => {
         const activeClass = key === activeCategory ? "active" : "";
@@ -587,7 +585,6 @@
     }
   }
 
-  // Video Modal Controller
   function openVideoModal(projectId) {
     const project = getProjectById(projectId);
     const modal = document.getElementById("video-modal");
@@ -640,7 +637,6 @@
     document.body.style.overflow = "";
   }
 
-  // Apply Language (RTL Arabic / LTR English)
   function applyLanguage(lang) {
     currentLang = lang === "en" ? "en" : "ar";
     const dict = I18N[currentLang];
@@ -684,7 +680,6 @@
     renderSkillClouds();
   }
 
-  // Scroll Reveal & Active Nav Observer
   function initScrollAnimations() {
     const revealEls = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
@@ -704,7 +699,6 @@
       revealEls.forEach((el) => el.classList.add("is-visible"));
     }
 
-    // Active section highlight in navbar
     const sections = document.querySelectorAll("section[id]");
     const navLinks = document.querySelectorAll(".nav-links a");
     window.addEventListener(
@@ -726,21 +720,16 @@
     );
   }
 
-  // Bootstrapping
   document.addEventListener("DOMContentLoaded", () => {
-    // Dismiss preloader quickly and safely
     const preloader = document.getElementById("preloader");
-    const hidePreloader = () => {
+    setTimeout(() => {
       if (preloader) preloader.classList.add("is-hidden");
-    };
-    setTimeout(hidePreloader, 520);
+    }, 520);
 
-    // Initialize Lucide icons if loaded
     if (window.lucide && typeof window.lucide.createIcons === "function") {
       window.lucide.createIcons();
     }
 
-    // Language Switcher
     const langBtn = document.getElementById("lang-switch-btn");
     if (langBtn) {
       langBtn.addEventListener("click", () => {
@@ -748,7 +737,6 @@
       });
     }
 
-    // Mobile Menu Drawer
     const mobileBtn = document.getElementById("mobile-menu-btn");
     const mobileNav = document.getElementById("mobile-nav-drawer");
     if (mobileBtn && mobileNav) {
@@ -764,13 +752,11 @@
       });
     }
 
-    // Showreel inline play button
     const playShowreelBtn = document.getElementById("play-showreel-btn");
     if (playShowreelBtn) {
       playShowreelBtn.addEventListener("click", playInlineShowreel);
     }
 
-    // Search input
     const searchInput = document.getElementById("gallery-search-input");
     if (searchInput) {
       searchInput.addEventListener("input", (e) => {
@@ -779,7 +765,6 @@
       });
     }
 
-    // Show all toggle
     const toggleAllBtn = document.getElementById("gallery-toggle-all-btn");
     if (toggleAllBtn) {
       toggleAllBtn.addEventListener("click", () => {
@@ -788,7 +773,6 @@
       });
     }
 
-    // Modal closing bindings
     const modal = document.getElementById("video-modal");
     const closeBtn = document.getElementById("modal-close-btn");
     if (closeBtn) closeBtn.addEventListener("click", closeVideoModal);
@@ -801,7 +785,6 @@
       if (e.key === "Escape") closeVideoModal();
     });
 
-    // Apply initial language & render everything
     applyLanguage(currentLang);
     initScrollAnimations();
   });
