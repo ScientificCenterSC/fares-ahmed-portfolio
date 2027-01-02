@@ -281,10 +281,23 @@
         <div class="section-header reveal">
           <div class="section-heading-wrap">
             <span class="section-index" data-i18n="galleryIndex">03 / COMPLETE VIDEO GALLERY</span>
-            <h2 class="section-title" data-i18n="galleryTitle">مكتبة الفيديو والتصوير الإبداعي (35 مشروعاً)</h2>
+            <h2 class="section-title" id="gallery-section-title" data-i18n="galleryTitle">مكتبة الفيديو والتصوير الإبداعي</h2>
             <p class="section-subtitle" data-i18n="gallerySubtitle">
               تصفح الأعمال حسب التخصص (مونتاج، تصوير، تصميم جرافيك، إعلانات) أو ابحث باسم العميل، وشاهد أي فيديو مباشرة داخل المنصة.
             </p>
+            <div class="drive-sync-bar" id="drive-sync-bar" style="margin-top:0.85rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem 1rem;font-size:0.8rem;color:var(--text-secondary);">
+              <a
+                href="https://drive.google.com/drive/folders/1S-HNJfc6mxK-4bwI6tG53bGju-ycYtrB?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="drive-source-folder-link"
+                style="display:inline-flex;align-items:center;gap:0.45rem;padding:0.32rem 0.72rem;border-radius:999px;background:var(--bg-card);border:1px solid var(--border-strong);color:var(--text-primary);font-weight:600;"
+              >
+                <span style="width:7px;height:7px;border-radius:50%;background:var(--accent-emerald);display:inline-block;"></span>
+                <span id="drive-sync-label">متزامن تلقائياً مع مجلد Google Drive</span>
+              </a>
+              <span id="drive-sync-meta" style="font-size:0.78rem;color:var(--text-muted);"></span>
+            </div>
           </div>
         </div>
 
