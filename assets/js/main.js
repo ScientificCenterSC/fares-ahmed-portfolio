@@ -325,7 +325,9 @@
     }
   };
 
-  const SHOWREEL_IDS = ["stream-opening", "itqan", "scientific-center-main"];
+  let SHOWREEL_IDS = ["1WHwUt3IAmjXtTtp4ARY2gJnqF7mPuz5y", "170kPCYjEMhJN5lE8LmJF-PXIhs39-Cbu", "1J_aGJV6dFqv5He8YISlMUH7q4Hw6Wr7_"];
+  let rawDriveProjects = [];
+  let siteConfig = null;
 
   let currentLang = "ar";
   let activeCategory = "all";
@@ -400,7 +402,93 @@
   }
 
   function getProjectById(id) {
-    return projects.find((p) => p.id === id) || projects[0];
+    return projects.find((p) => p.id === id || p.driveId === id) || projects[0];
+  }
+
+  function applyThemeFromConfig(theme) {
+    if (!theme || typeof theme !== "object") return;
+    const root = document.documentElement;
+    const map = {
+      accent: "--accent-amber",
+      accentHover: "--accent-amber-hover",
+      accentSoft: "--accent-amber-soft",
+      bgCanvas: "--bg-canvas",
+      bgElevated: "--bg-elevated",
+      bgCard: "--bg-card",
+      textPrimary: "--text-primary",
+      textSecondary: "--text-secondary"
+    };
+    Object.keys(map).forEach((k) => {
+      if (theme[k]) root.style.setProperty(map[k], theme[k]);
+    });
+  }
+
+  function recomputeProjectsWithConfig() {
+    const base = rawDriveProjects.length ? rawDriveProjects : (Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : []);
+    const hidden = new Set((siteConfig && Array.isArray(siteConfig.hiddenIds)) ? siteConfig.hiddenIds : []);
+    const orderList = (siteConfig && Array.isArray(siteConfig.orderIds)) ? siteConfig.orderIds : [];
+    const orderMap = new Map(orderList.map((id, idx) => [id, idx]));
+    const overrides = (siteConfig && siteConfig.projectOverrides && typeof siteConfig.projectOverrides === "object") ? siteConfig.projectOverrides : {};
+    const featuredSet = (siteConfig && Array.isArray(siteConfig.featuredIds)) ? new Set(siteConfig.featuredIds) : null;
+
+    let merged = base
+      .filter((item) => !hidden.has(item.driveId) && !hidden.has(item.id))
+      .map((item) => {
+        const ov = overrides[item.driveId] || overrides[item.id];
+        const copy = Object.assign({}, item, {
+          title: Object.assign({}, item.title),
+          client: Object.assign({}, item.client),
+          description: Object.assign({}, item.description),
+          contribution: Object.assign({}, item.contribution)
+        });
+        if (ov) {
+          if (ov.title) copy.title = Object.assign(copy.title, ov.title);
+          if (ov.client) copy.client = Object.assign(copy.client, ov.client);
+          if (ov.description) copy.description = Object.assign(copy.description, ov.description);
+          if (ov.contribution) copy.contribution = Object.assign(copy.contribution, ov.contribution);
+          if (ov.category) copy.category = ov.category;
+          if (Array.isArray(ov.tags)) copy.tags = ov.tags;
+        }
+        if (featuredSet) {
+          copy.featured = featuredSet.has(copy.driveId) || featuredSet.has(copy.id);
+        }
+        return copy;
+      });
+
+    if (orderList.length > 0) {
+      merged.sort((a, b) => {
+        const ia = orderMap.has(a.driveId) ? orderMap.get(a.driveId) : (orderMap.has(a.id) ? orderMap.get(a.id) : 9999);
+        const ib = orderMap.has(b.driveId) ? orderMap.get(b.driveId) : (orderMap.has(b.id) ? orderMap.get(b.id) : 9999);
+        return ia - ib;
+      });
+    }
+
+    projects = merged;
+
+    if (siteConfig && Array.isArray(siteConfig.showreelIds) && siteConfig.showreelIds.length > 0) {
+      const validReel = siteConfig.showreelIds.filter((id) => projects.some((p) => p.driveId === id || p.id === id));
+      if (validReel.length > 0) {
+        SHOWREEL_IDS = validReel;
+        if (!SHOWREEL_IDS.some((id) => id === activeShowreelId)) {
+          activeShowreelId = SHOWREEL_IDS[0];
+        }
+      }
+    }
+  }
+
+  function applySiteConfigObject(cfg) {
+    if (!cfg || typeof cfg !== "object") return;
+    siteConfig = cfg;
+    if (cfg.theme) applyThemeFromConfig(cfg.theme);
+    if (cfg.text && typeof cfg.text === "object") {
+      if (cfg.text.ar && typeof cfg.text.ar === "object") {
+        Object.assign(I18N.ar, cfg.text.ar);
+      }
+      if (cfg.text.en && typeof cfg.text.en === "object") {
+        Object.assign(I18N.en, cfg.text.en);
+      }
+    }
+    recomputeProjectsWithConfig();
   }
 
   function escapeHtml(str) {
@@ -459,10 +547,10 @@
       tabsContainer.innerHTML = SHOWREEL_IDS.map((id) => {
         const p = getProjectById(id);
         if (!p) return "";
-        const isActive = p.id === activeShowreelId ? "active" : "";
+        const isActive = (p.id === activeShowreelId || p.driveId === activeShowreelId) ? "active" : "";
         const catLabel = (CATEGORY_LABELS[p.category] || CATEGORY_LABELS.all)[currentLang];
         return `
-          <button type="button" class="showreel-tab ${isActive}" data-reel-id="${escapeHtml(p.id)}">
+          <button type="button" class="showreel-tab ${isActive}" data-reel-id="${escapeHtml(p.driveId || p.id)}">
             <div>
               <span class="showreel-tab-title">${escapeHtml(p.title[currentLang])}</span>
               <span class="showreel-tab-meta">${escapeHtml(catLabel)}</span>
@@ -547,7 +635,14 @@
   function renderFeaturedProjects() {
     const grid = document.getElementById("featured-projects-grid");
     if (!grid) return;
-    const featured = projects.filter((p) => p.featured);
+    let featured;
+    if (siteConfig && Array.isArray(siteConfig.featuredIds)) {
+      featured = siteConfig.featuredIds
+        .map((fid) => projects.find((p) => p.driveId === fid || p.id === fid))
+        .filter(Boolean);
+    } else {
+      featured = projects.filter((p) => p.featured);
+    }
     grid.innerHTML = featured.map(createProjectCardHTML).join("");
     bindCardClicks(grid);
   }
@@ -859,27 +954,28 @@
     applyLanguage(currentLang);
     initScrollAnimations();
 
-    // Always pull the latest auto-synced Drive manifest without browser cache
-    fetch(`assets/data/drive-projects.json?t=${Date.now()}`, { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && Array.isArray(data.items) && data.items.length > 0) {
-          projects = data.items;
-          driveSource = {
-            folderId: data.folderId || driveSource.folderId,
-            folderUrl: data.folderUrl || driveSource.folderUrl,
-            lastSyncedAt: data.lastSyncedAt || driveSource.lastSyncedAt,
-            count: data.items.length
-          };
-          renderShowreelSpotlight();
-          renderFeaturedProjects();
-          renderFilterChips();
-          renderGalleryProjects();
-          updateDriveSyncUI();
-        }
-      })
-      .catch(() => {
-        // Fallback silently to bundled window.PORTFOLIO_PROJECTS
-      });
+    // Always pull latest auto-synced Drive manifest + Admin site-config without cache
+    const ts = Date.now();
+    rawDriveProjects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+    Promise.all([
+      fetch(`assets/data/drive-projects.json?t=${ts}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(`assets/data/site-config.json?t=${ts}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]).then(([driveData, cfgData]) => {
+      if (driveData && Array.isArray(driveData.items) && driveData.items.length > 0) {
+        rawDriveProjects = driveData.items;
+        driveSource = {
+          folderId: driveData.folderId || driveSource.folderId,
+          folderUrl: driveData.folderUrl || driveSource.folderUrl,
+          lastSyncedAt: driveData.lastSyncedAt || driveSource.lastSyncedAt,
+          count: driveData.items.length
+        };
+      }
+      if (cfgData) {
+        applySiteConfigObject(cfgData);
+      } else {
+        recomputeProjectsWithConfig();
+      }
+      applyLanguage(currentLang);
+    });
   });
 })();
