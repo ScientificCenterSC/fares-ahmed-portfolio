@@ -1,0 +1,37 @@
+name: Auto-Sync Google Drive Portfolio
+
+on:
+  schedule:
+    # Automatically checks the Google Drive folder every 30 minutes
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-drive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync Google Drive folder strictly
+        run: python3 scripts/sync_drive.py
+
+      - name: Commit & push only if Drive contents changed
+        run: |
+          if [ -n "$(git status --porcelain assets/data/drive-projects.json assets/js/projects-data.js assets/images/thumbs/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/data/drive-projects.json assets/js/projects-data.js assets/images/thumbs/
+            git commit -m "chore(sync): auto-sync portfolio projects from Google Drive folder"
+            git push origin main
+          else
+            echo "No changes detected in Google Drive folder."
+          fi

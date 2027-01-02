@@ -333,7 +333,62 @@
   let showAllGallery = false;
   let activeShowreelId = "stream-opening";
 
-  const projects = window.PORTFOLIO_PROJECTS || [];
+  let projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+  let driveSource = window.DRIVE_SOURCE || {
+    folderId: "1S-HNJfc6mxK-4bwI6tG53bGju-ycYtrB",
+    folderUrl: "https://drive.google.com/drive/folders/1S-HNJfc6mxK-4bwI6tG53bGju-ycYtrB?usp=drive_link",
+    lastSyncedAt: null,
+    count: projects.length
+  };
+
+  function updateDriveSyncUI() {
+    const count = projects.length;
+    const metricEl = document.querySelector('[data-i18n="metric1Val"]');
+    if (metricEl) {
+      metricEl.textContent = currentLang === "ar" ? `+${count}` : `${count}+`;
+    }
+
+    const titleEl = document.getElementById("gallery-section-title");
+    if (titleEl) {
+      titleEl.textContent =
+        currentLang === "ar"
+          ? `مكتبة الفيديو والتصوير الإبداعي (${count} مشروعاً)`
+          : `Interactive Video & Photography Gallery (${count} Projects)`;
+    }
+
+    const syncLabel = document.getElementById("drive-sync-label");
+    if (syncLabel) {
+      syncLabel.textContent =
+        currentLang === "ar"
+          ? `متزامن تلقائياً مع مجلد Google Drive (${count} ملف)`
+          : `Auto-synced with Google Drive folder (${count} files)`;
+    }
+
+    const syncMeta = document.getElementById("drive-sync-meta");
+    if (syncMeta) {
+      if (driveSource.lastSyncedAt) {
+        const d = new Date(driveSource.lastSyncedAt);
+        const formatted = isNaN(d.getTime())
+          ? driveSource.lastSyncedAt
+          : d.toLocaleString(currentLang === "ar" ? "ar-EG" : "en-GB", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit"
+            });
+        syncMeta.textContent =
+          currentLang === "ar"
+            ? `آخر تحديث تلقائي: ${formatted}`
+            : `Last auto-sync: ${formatted}`;
+      } else {
+        syncMeta.textContent =
+          currentLang === "ar"
+            ? "يتم تحديث المعرض تلقائياً عند إضافة أي عمل جديد"
+            : "Gallery updates automatically when new work is uploaded";
+      }
+    }
+  }
 
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -580,7 +635,9 @@
         toggleBtn.style.display = "inline-flex";
         toggleBtn.textContent = showAllGallery
           ? I18N[currentLang].showLessBtn
-          : I18N[currentLang].showAllBtn;
+          : currentLang === "ar"
+            ? `عرض كافة المشاريع (${filtered.length} مشروعاً)`
+            : `Show All ${filtered.length} Projects`;
       }
     }
   }
@@ -612,16 +669,29 @@
     if (spinner) spinner.style.display = "flex";
     playerContainer.innerHTML = "";
 
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(project.driveId)}/preview`;
-    iframe.allow = "autoplay; encrypted-media; fullscreen";
-    iframe.allowFullscreen = true;
-    iframe.title = project.title[currentLang];
-    iframe.addEventListener("load", () => {
-      if (spinner) spinner.style.display = "none";
-    });
-
-    playerContainer.appendChild(iframe);
+    if (project.mediaType === "image") {
+      const img = document.createElement("img");
+      img.src = project.thumb;
+      img.alt = project.title[currentLang];
+      img.style.cssText = "width:100%;height:100%;max-height:78vh;object-fit:contain;position:relative;z-index:2;";
+      img.addEventListener("load", () => {
+        if (spinner) spinner.style.display = "none";
+      });
+      img.addEventListener("error", () => {
+        if (spinner) spinner.style.display = "none";
+      });
+      playerContainer.appendChild(img);
+    } else {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(project.driveId)}/preview`;
+      iframe.allow = "autoplay; encrypted-media; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.title = project.title[currentLang];
+      iframe.addEventListener("load", () => {
+        if (spinner) spinner.style.display = "none";
+      });
+      playerContainer.appendChild(iframe);
+    }
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -678,6 +748,7 @@
     renderFilterChips();
     renderGalleryProjects();
     renderSkillClouds();
+    updateDriveSyncUI();
   }
 
   function initScrollAnimations() {
@@ -787,5 +858,28 @@
 
     applyLanguage(currentLang);
     initScrollAnimations();
+
+    // Always pull the latest auto-synced Drive manifest without browser cache
+    fetch(`assets/data/drive-projects.json?t=${Date.now()}`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          projects = data.items;
+          driveSource = {
+            folderId: data.folderId || driveSource.folderId,
+            folderUrl: data.folderUrl || driveSource.folderUrl,
+            lastSyncedAt: data.lastSyncedAt || driveSource.lastSyncedAt,
+            count: data.items.length
+          };
+          renderShowreelSpotlight();
+          renderFeaturedProjects();
+          renderFilterChips();
+          renderGalleryProjects();
+          updateDriveSyncUI();
+        }
+      })
+      .catch(() => {
+        // Fallback silently to bundled window.PORTFOLIO_PROJECTS
+      });
   });
 })();
