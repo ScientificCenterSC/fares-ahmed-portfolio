@@ -15,9 +15,9 @@
   --text-secondary: hsl(218, 12%, 68%);
   --text-muted: hsl(218, 10%, 48%);
 
-  --accent-amber: hsl(38, 82%, 58%);
-  --accent-amber-hover: hsl(38, 88%, 64%);
-  --accent-amber-soft: hsla(38, 82%, 58%, 0.13);
+  --accent-amber: hsl(82, 32%, 51%);
+  --accent-amber-hover: hsl(82, 36%, 58%);
+  --accent-amber-soft: hsla(82, 32%, 47%, 0.16);
   --accent-emerald: hsl(152, 58%, 48%);
 
   --border-subtle: hsla(40, 20%, 92%, 0.08);
@@ -82,7 +82,7 @@ body::before {
   pointer-events: none;
   z-index: 1;
   background:
-    radial-gradient(ellipse 65% 45% at 50% -8%, hsla(38, 75%, 52%, 0.11), transparent 70%),
+    radial-gradient(ellipse 65% 45% at 50% -8%, hsla(82, 30%, 38%, 0.14), transparent 70%),
     radial-gradient(ellipse 45% 40% at 88% 22%, hsla(215, 30%, 35%, 0.08), transparent 70%);
 }
 
@@ -383,7 +383,7 @@ img {
 .btn-primary:hover {
   background: var(--accent-amber-hover);
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px -6px hsla(38, 82%, 58%, 0.4);
+  box-shadow: 0 10px 26px -6px hsla(82, 32%, 47%, 0.4);
 }
 
 .btn-secondary {
@@ -678,6 +678,15 @@ html[dir="rtl"] .section-index {
   transform: scale(1.03);
 }
 
+.showreel-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(9, 11, 14, 0.90), rgba(9, 11, 14, 0.52) 55%, rgba(9, 11, 14, 0.45));
+  pointer-events: none;
+}
+
 .showreel-overlay {
   position: relative;
   z-index: 2;
@@ -762,7 +771,7 @@ html[dir="rtl"] .section-index {
 .showreel-tab:hover,
 .showreel-tab.active {
   border-color: var(--accent-amber);
-  background: hsla(38, 82%, 58%, 0.08);
+  background: hsla(82, 32%, 51%, 0.08);
 }
 
 .showreel-tab-title {
@@ -886,7 +895,7 @@ html[dir="rtl"] .section-index {
 
 .project-card:hover {
   transform: translateY(-5px);
-  border-color: hsla(38, 82%, 58%, 0.42);
+  border-color: hsla(82, 32%, 51%, 0.42);
   box-shadow: var(--shadow-soft);
 }
 
@@ -954,7 +963,7 @@ html[dir="rtl"] .section-index {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: hsla(38, 82%, 58%, 0.94);
+  background: hsla(82, 32%, 51%, 0.94);
   color: #0b0d10;
   display: flex;
   align-items: center;
